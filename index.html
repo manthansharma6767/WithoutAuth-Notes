@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+	<title>Notes</title>
+</head>
+<body>
+    <div id="body" style="display: flex; justify-content: space-between;">
+      <div id="notes">Loading................</div>
+      <div>
+        <input type="text" id="input">
+        <button onclick="addNote()">AddNote</button>
+      </div>
+    </div>
+    <script>
+
+      async function addNote() {
+        await axios.post("http://localhost:3000/notes" , {
+          note : document.getElementById('input').value
+        })
+
+        // add Todo in frontend
+        let newNote = document.createElement('div')
+        newNote.innerHTML = document.getElementById('input').value
+        document.getElementById('notes').appendChild(newNote)
+
+        // clearing input box
+        document.getElementById('input').value = ""
+      }
+    
+      async function getTodos() {
+        let res = await axios.get("http://localhost:3000/notes")
+        // console.log(res.data.notes)
+        let notes = res.data.notes
+        document.getElementById('notes').innerHTML = ""
+        for( let i=0;i<notes.length;i++ ) {
+          let newNote = document.createElement('div')
+          newNote.innerHTML = notes[i]
+          document.getElementById('notes').appendChild(newNote)
+        }
+      }
+      getTodos()
+  
+    </script>
+</body>
+</html>
